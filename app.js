@@ -2,11 +2,11 @@ const MAPW = 4660, MAPH = 2720, MPU = 4.422;
 const CITY = [281, 241, 4069, 2180];
 const QUARTER = [810, 573, 1358, 1108];
 const REG = {
-  EU: { label: 'Europe', color: '#2F5BD3' },
-  AF: { label: 'Africa', color: '#D9731F' },
-  AM: { label: 'Americas', color: '#16876A' },
-  AS: { label: 'Asia & Pacific', color: '#8448CC' },
-  ME: { label: 'Middle East', color: '#C2304F' }
+  EU: { label: 'Europe', color: 'var(--eu)' },
+  AF: { label: 'Africa', color: 'var(--af)' },
+  AM: { label: 'Americas', color: 'var(--am)' },
+  AS: { label: 'Asia & Pacific', color: 'var(--as)' },
+  ME: { label: 'Middle East', color: 'var(--me)' }
 };
 const TAGS = {
   P: ['Politics', 'Political dialogue', 'High-level visits, positions on world crises and the bilateral agenda.'],
@@ -19,14 +19,14 @@ const TAGS = {
   E: ['EU', 'European Union', 'Fellow EU member: coordination in Brussels on shared European laws.']
 };
 const CATS = {
-  power: { label: 'Seats of power', color: '#14213D' },
-  intl: { label: 'International organisation', color: '#0B6E79' },
-  landmark: { label: 'Landmark', color: '#5A4632' },
-  station: { label: 'Railway station', color: '#6B7280' }
+  power: { label: 'Seats of power', color: 'var(--ink)' },
+  intl: { label: 'International organisation', color: 'var(--intl)' },
+  landmark: { label: 'Landmark', color: 'var(--landmark)' },
+  station: { label: 'Railway station', color: 'var(--station)' }
 };
 const LAYERS = [
-  ['emb', 'Embassies', '#2F5BD3', '50%'], ['power', 'Seats of power', '#14213D', '2px'], ['intl', 'International orgs', '#0B6E79', '2px'],
-  ['landmark', 'Landmarks', '#5A4632', '2px'], ['station', 'Stations', '#6B7280', '2px'], ['streets', 'Street names', '#4F5668', '1px'], ['arrs', 'Arrondissements', '#5B6B85', '0']
+  ['emb', 'Embassies', 'var(--eu)', '50%'], ['power', 'Seats of power', 'var(--ink)', '2px'], ['intl', 'International orgs', 'var(--intl)', '2px'],
+  ['landmark', 'Landmarks', 'var(--landmark)', '2px'], ['station', 'Stations', 'var(--station)', '2px'], ['streets', 'Street names', 'var(--street)', '1px'], ['arrs', 'Arrondissements', 'var(--arr)', '0']
 ];
 const PICKS = [['US', 'oldest ally'], ['GB', 'Entente Cordiale'], ['DE', 'Élysée Treaty'], ['VA', 'dean of the corps'], ['MA', 'large diaspora'], ['CN', 'since 1964']];
 const dist = (a, b) => {
@@ -42,7 +42,9 @@ class Component extends DCLogic {
   constructor(props) {
     super(props);
     const v = this.fit(CITY, 0.04, 1000, 620);
-    this.state = { q: '', reg: 'ALL', sel: null, poi: null, arr: null, cw: 1000, ch: 620, vx: v.vx, vy: v.vy, vw: v.vw,
+    let theme = 'dark';
+    try { if (localStorage.getItem('embassies-theme') === 'light') theme = 'light'; } catch (e) { /* storage blocked: keep the default */ }
+    this.state = { theme, q: '', reg: 'ALL', sel: null, poi: null, arr: null, cw: 1000, ch: 620, vx: v.vx, vy: v.vy, vw: v.vw,
       layers: { emb: true, power: true, intl: true, landmark: true, station: false, streets: true, arrs: true } };
     this.pointers = new Map();
     this.touched = false;
@@ -186,6 +188,7 @@ class Component extends DCLogic {
 
   renderVals() {
     const { q, reg, sel, poi, arr, vx, vy, vw, cw, ch, layers } = this.state;
+    const theme = this.state.theme;
     const emb = DATA.emb;
     const byIso = {};
     emb.forEach((e) => { byIso[e.iso] = e; });
@@ -215,18 +218,19 @@ class Component extends DCLogic {
 
     const toMap = () => { if (this.el && this.el.scrollIntoView) this.el.scrollIntoView({ behavior: this.reduced() ? 'auto' : 'smooth', block: 'center' }); };
     const go = {};
-    emb.forEach((e) => { go[e.iso] = () => { this.dragEnd = 0; this.setState({ reg: 'ALL', q: '' }); pickEmb(e.iso)(); toMap(); }; });
+    emb.forEach((e) => { go[e.iso] = () => { this.dragEnd = 0; this.setState({ reg: 'ALL', q: '', layers: { ...layers, emb: true } }); pickEmb(e.iso)(); toMap(); }; });
     const euh = DATA.pois.find((p) => p.name.startsWith('EU House'));
     go.EUH = () => { this.dragEnd = 0; this.setState({ layers: { ...layers, intl: true } }); pickPoi(euh)(); toMap(); };
-    const regions = [{ id: 'ALL', label: 'All regions', color: '#14213D' }].concat(Object.keys(REG).map((id) => ({ id, label: REG[id].label, color: REG[id].color }))).map((r) => {
+    go.AFU = () => { this.setState({ reg: 'AF', q: '', sel: null, poi: null, arr: null, layers: { ...layers, emb: true } }); this.flyTo(this.fit(CITY, 0.04, cw, ch)); toMap(); };
+    const regions = [{ id: 'ALL', label: 'All regions', color: 'var(--ink)' }].concat(Object.keys(REG).map((id) => ({ id, label: REG[id].label, color: REG[id].color }))).map((r) => {
       const on = reg === r.id;
       return { ...r, on, count: r.id === 'ALL' ? emb.length : emb.filter((e) => e.reg === r.id).length,
-        bg: on ? '#14213D' : '#FFFFFF', fg: on ? '#FFFFFF' : '#14213D', border: on ? '#14213D' : '#C5CEDB', ring: on ? '#FFFFFF' : 'transparent',
+        bg: on ? 'var(--ink)' : 'var(--card)', fg: on ? 'var(--card)' : 'var(--ink)', border: on ? 'var(--ink)' : 'var(--field)', ring: on ? 'var(--card)' : 'transparent',
         pick: () => this.setState({ reg: r.id }) };
     });
     const layerChips = LAYERS.map(([id, label, swatch, radius]) => {
       const on = !!layers[id];
-      return { label, swatch, radius, on, op: on ? 1 : 0.35, bg: on ? '#EEF2F9' : '#FFFFFF', border: on ? '#8FA3C4' : '#D5DCE6',
+      return { label, swatch, radius, on, op: on ? 1 : 0.35, bg: on ? 'var(--hover)' : 'var(--card)', border: on ? 'var(--chip-line)' : 'var(--line3)',
         pick: () => this.setState({ layers: { ...layers, [id]: !on } }) };
     });
 
@@ -239,7 +243,7 @@ class Component extends DCLogic {
     emb.forEach((e) => { counts[e.arr] = (counts[e.arr] || 0) + 1; });
     const arrs = layers.arrs || arr ? DATA.arrs.filter((a) => layers.arrs || a.n === arr).map((a) => ({ ...a,
       fill: a.n === arr ? 'rgba(47,91,211,0.10)' : 'rgba(255,255,255,0)',
-      stroke: a.n === arr ? '#2F5BD3' : '#5B6B85', sw: (a.n === arr ? 3 : 1.4) * u, dash: a.n === arr ? 'none' : (6 * u) + ' ' + (4 * u),
+      stroke: a.n === arr ? 'var(--eu)' : 'var(--arr)', sw: (a.n === arr ? 3 : 1.4) * u, dash: a.n === arr ? 'none' : (6 * u) + ' ' + (4 * u),
       title: ord(a.n) + ' arrondissement · ' + (counts[a.n] || 0) + ' embassies', pick: pickArr(a) })) : [];
     const arrLabels = layers.arrs && z < 0.75 ? DATA.arrs.map((a) => ({ lx: a.lx, ly: a.ly, short: ord(a.n), fs: 15 * u, halo: 4 * u })) : [];
 
@@ -332,6 +336,13 @@ class Component extends DCLogic {
       hasMark: !!(s || ps), mark,
       scaleLabel: nice >= 1000 ? nice / 1000 + ' km' : nice + ' m', scalePx, zoomLabel: (z / z0).toFixed(1),
       zoomInBtn: () => this.zoomAt(1.6, cw / 2, ch / 2), zoomOutBtn: () => this.zoomAt(1 / 1.6, cw / 2, ch / 2),
+      theme, themeLabel: theme === 'dark' ? 'Light mode' : 'Dark mode',
+      themeIcon: theme === 'dark' ? 'M9 5.5a3.5 3.5 0 1 0 0 7a3.5 3.5 0 0 0 0-7M9 1v1.5M9 15.5V17M1 9h1.5M15.5 9H17M3.3 3.3l1.1 1.1M13.6 13.6l1.1 1.1M3.3 14.7l1.1-1.1M13.6 4.4l1.1-1.1' : 'M15.5 10.8A7 7 0 1 1 7.2 2.5a5.5 5.5 0 0 0 8.3 8.3z',
+      toggleTheme: () => {
+        const next = theme === 'dark' ? 'light' : 'dark';
+        try { localStorage.setItem('embassies-theme', next); } catch (e) { /* choice lasts for this visit only */ }
+        this.setState({ theme: next });
+      },
       resetBtn: () => this.flyTo(this.fit(CITY, 0.04, cw, ch)), quarterBtn: () => this.flyTo(this.fit(QUARTER, 0.02, cw, ch)),
       showProfile: !!s, sel: selV, selTags, showPoi: !!ps, poiSel, poiNear, poiMem, poiHasMem: poiMem.length > 0, poiMemCount: poiMem.length, go,
       showList, hasArr: !!arr, listItems, listKicker, listTitle, listSub,

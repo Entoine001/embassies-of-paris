@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
+<meta name="color-scheme" content="dark light">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Embassies of Paris</title>
@@ -8,24 +9,29 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
 <style>
-body{margin:0;background:#F3F5F8}
-a{color:#2F5BD3}a:hover{color:#1C3E9E}
+:root{--ink:#14213D;--card:#FFFFFF;--muted:#4A5568;--text2:#3B4658;--text3:#26324A;--line:#E3E8EF;--line2:#DCE2EA;--line3:#D5DCE6;--field:#C5CEDB;--chip-line:#8FA3C4;--page:#F3F5F8;--soft:#F3F6FB;--hover:#EEF2F9;--row-hover:#EAF0FB;--map:#F1F3F4;--eu:#2F5BD3;--af:#D9731F;--am:#16876A;--as:#8448CC;--me:#C2304F;--link-hover:#1C3E9E;--intl:#0B6E79;--landmark:#5A4632;--station:#6B7280;--street:#4F5668;--arr:#5B6B85;--neg:#9A4A0B;--neg-bg:#FCEBDD;--neg-soft:#FDF3EA;--pos:#1F4AB8;--pos-bg:#E3ECFC;--pos-soft:#EEF3FC;--flat-bg:#EEF0F3;--glass:rgba(255,255,255,0.92);--shadow:rgba(20,33,61,0.12)}
+:root:has(.app[data-theme="dark"]){color-scheme:dark;--ink:#E8EDF6;--card:#182131;--muted:#A3B0C4;--text2:#BCC7D8;--text3:#D3DBE8;--line:#2A3547;--line2:#2A3547;--line3:#364257;--field:#4A5A74;--chip-line:#6F88B3;--page:#0E1420;--soft:#212C3F;--hover:#26334A;--row-hover:#26334A;--map:#1A1D22;--eu:#7BA0FF;--af:#F0954A;--am:#3DBE97;--as:#B48AF0;--me:#F0708A;--link-hover:#A9C1FF;--intl:#4FC3D0;--landmark:#D3B48F;--station:#A3ABB9;--street:#C3CBD9;--arr:#9FB0CC;--neg:#FFB27A;--neg-bg:#442D19;--neg-soft:#3A2817;--pos:#A3BFFF;--pos-bg:#1C2F55;--pos-soft:#1C2F55;--flat-bg:#2B3546;--glass:rgba(24,33,49,0.92);--shadow:rgba(0,0,0,0.5)}
+/* the map and its legend swatches stay light in both themes */
+.mapbox,.swatch{--ink:#14213D;--card:#FFFFFF;--muted:#4A5568;--text2:#3B4658;--text3:#26324A;--line:#E3E8EF;--line2:#DCE2EA;--line3:#D5DCE6;--field:#C5CEDB;--chip-line:#8FA3C4;--page:#F3F5F8;--soft:#F3F6FB;--hover:#EEF2F9;--row-hover:#EAF0FB;--map:#F1F3F4;--eu:#2F5BD3;--af:#D9731F;--am:#16876A;--as:#8448CC;--me:#C2304F;--link-hover:#1C3E9E;--intl:#0B6E79;--landmark:#5A4632;--station:#6B7280;--street:#4F5668;--arr:#5B6B85;--neg:#9A4A0B;--neg-bg:#FCEBDD;--neg-soft:#FDF3EA;--pos:#1F4AB8;--pos-bg:#E3ECFC;--pos-soft:#EEF3FC;--flat-bg:#EEF0F3;--glass:rgba(255,255,255,0.92);--shadow:rgba(20,33,61,0.12);color-scheme:light}
+.app[data-theme="dark"] .swatch{box-shadow:0 0 0 1.5px #FFFFFF}
+body{margin:0;background:var(--page)}
+a{color:var(--eu)}a:hover{color:var(--link-hover)}
 .arr{cursor:pointer}.arr:hover{fill:rgba(47,91,211,0.08)}
-.pin,.poi{cursor:pointer}.pin:hover,.poi:hover{stroke:#14213D}
-.chip:hover{border-color:#14213D}
-.row:hover{background:#EEF2F9}
-.g20{border-collapse:separate;border-spacing:0;overflow:clip;font-size:14px;color:#14213D}
-.g20 th,.g20 td{padding:10px 12px;border-bottom:1px solid #E3E8EF;vertical-align:middle}
-.g20 thead th{background:#F3F6FB;font-size:12px;font-weight:700;color:#3B4658;line-height:1.3}
-.g20 .u{font-weight:500;color:#4A5568}
-.g20 tbody tr:hover td,.g20 tbody tr:hover th{background:#F7F9FC}
-.g20 .name{text-align:left;font-weight:600}.g20 .nm{display:block}.g20 .sub{display:block;font-size:12px;font-weight:500;color:#4A5568}
+.pin,.poi{cursor:pointer}.pin:hover,.poi:hover{stroke:var(--ink)}
+.chip:hover{border-color:var(--ink)}
+.row:hover{background:var(--hover)}
+.g20{border-collapse:separate;border-spacing:0;overflow:clip;font-size:14px;color:var(--ink)}
+.g20 th,.g20 td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:middle}
+.g20 thead th{background:var(--soft);font-size:12px;font-weight:700;color:var(--text2);line-height:1.3}
+.g20 .u{font-weight:500;color:var(--muted)}
+.g20 tbody tr{cursor:pointer}.g20 tbody tr:hover td,.g20 tbody tr:hover th{background:var(--row-hover)}
+.g20 .name{text-align:left;font-weight:600}.g20 .nm{display:block}.g20 .sub{display:block;font-size:12px;font-weight:500;color:var(--muted)}
 .g20 .n{text-align:right;font-variant-numeric:tabular-nums}
-.g20 tfoot th,.g20 tfoot td{background:#F3F6FB;border-bottom:0}
-.bal{display:inline-block;min-width:52px;padding:2px 8px;border-radius:6px;font-weight:700}.bal.pos{background:#E3ECFC;color:#1F4AB8}.bal.neg{background:#FCEBDD;color:#9A4A0B}.bal.flat{background:#EEF0F3;color:#3B4658}
-.go{min-height:36px;padding:0 10px;border:1px solid #C5CEDB;border-radius:8px;background:#FFFFFF;font:inherit;font-size:13px;font-weight:600;color:#14213D;cursor:pointer}.go:hover{border-color:#14213D}
+.g20 tfoot th,.g20 tfoot td{background:var(--soft);border-bottom:0}
+.bal{display:inline-block;min-width:52px;padding:2px 8px;border-radius:6px;font-weight:700}.bal.pos{background:var(--pos-bg);color:var(--pos)}.bal.neg{background:var(--neg-bg);color:var(--neg)}.bal.flat{background:var(--flat-bg);color:var(--text2)}
+.go{min-height:36px;padding:0 10px;border:1px solid var(--field);border-radius:8px;background:var(--card);font:inherit;font-size:13px;font-weight:600;color:var(--ink);cursor:pointer}.go:hover{border-color:var(--ink)}
 .mapbox{cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}.mapbox:active{cursor:grabbing}
-input:focus-visible,button:focus-visible,a:focus-visible,.mapbox:focus-visible{outline:2px solid #2F5BD3;outline-offset:2px}
+input:focus-visible,button:focus-visible,a:focus-visible,.mapbox:focus-visible{outline:2px solid var(--eu);outline-offset:2px}
 @media (max-width:700px){.mapbox{height:380px!important}}
 </style>
 </head>
@@ -33,18 +39,21 @@ input:focus-visible,button:focus-visible,a:focus-visible,.mapbox:focus-visible{o
 <div id="app"></div>
 <noscript>This map needs JavaScript.</noscript>
 <template id="app-template">
-<div style="font-family: Inter, system-ui, sans-serif; color: #14213D; background: #F3F5F8; min-height: 100vh; box-sizing: border-box; padding: 32px 24px 48px">
+<div class="app" data-theme="{{theme}}" style="font-family: Inter, system-ui, sans-serif; color: var(--ink); background: var(--page); min-height: 100vh; box-sizing: border-box; padding: 32px 24px 48px">
 <div style="max-width: 1400px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px">
 
 <header style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px">
 <div style="display: flex; flex-direction: column; gap: 6px; flex: 1 1 520px">
-<p style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #4A5568">Diplomatic Paris · interactive map</p>
+<p style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted)">Diplomatic Paris · interactive map</p>
 <h1 style="margin: 0; font-family: 'Space Grotesk', Inter, sans-serif; font-size: 44px; line-height: 1.05; font-weight: 700">Embassies of Paris</h1>
-<p style="margin: 0; font-size: 16px; line-height: 1.5; color: #3B4658; max-width: 700px">{{total}} countries have an embassy to France in and around Paris. Scroll or pinch to zoom, drag to explore, and click a pin, a landmark or an arrondissement to learn more.</p>
+<p style="margin: 0; font-size: 16px; line-height: 1.5; color: var(--text2); max-width: 700px">{{total}} countries have an embassy to France in and around Paris. Scroll or pinch to zoom, drag to explore, and click a pin, a landmark or an arrondissement to learn more.</p>
 </div>
-<div style="display: flex; flex-direction: column; gap: 6px; flex: 0 1 340px">
-<label for="q" style="font-size: 13px; font-weight: 600; color: #3B4658">Search a country</label>
-<input id="q" type="search" value="{{q}}" onChange="{{onSearch}}" placeholder="e.g. Japan, Senegal, Brazil" style="height: 44px; box-sizing: border-box; padding: 0 14px; border: 1px solid #C5CEDB; border-radius: 10px; font: inherit; font-size: 15px; background: #FFFFFF; color: #14213D">
+<div style="display: flex; align-items: flex-end; gap: 10px; flex: 0 1 480px">
+<div style="display: flex; flex-direction: column; gap: 6px; flex: 1 1 200px; min-width: 0">
+<label for="q" style="font-size: 13px; font-weight: 600; color: var(--text2)">Search a country</label>
+<input id="q" type="search" value="{{q}}" onChange="{{onSearch}}" placeholder="e.g. Japan, Senegal, Brazil" style="height: 44px; box-sizing: border-box; padding: 0 14px; border: 1px solid var(--field); border-radius: 10px; font: inherit; font-size: 15px; background: var(--card); color: var(--ink)">
+</div>
+<button class="chip" type="button" onClick="{{toggleTheme}}" style="flex: none; height: 44px; padding: 0 14px; display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--field); border-radius: 10px; background: var(--card); color: var(--ink); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" style="fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round"><path d="{{themeIcon}}"></path></svg>{{themeLabel}}</button>
 </div>
 </header>
 
@@ -58,139 +67,141 @@ input:focus-visible,button:focus-visible,a:focus-visible,.mapbox:focus-visible{o
 
 <div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
 
-<section style="flex: 999 1 640px; min-width: 0; background: #FFFFFF; border: 1px solid #DCE2EA; border-radius: 18px; padding: 12px; box-sizing: border-box; display: flex; flex-direction: column; gap: 10px">
+<section style="flex: 999 1 640px; min-width: 0; background: var(--card); border: 1px solid var(--line2); border-radius: 18px; padding: 12px; box-sizing: border-box; display: flex; flex-direction: column; gap: 10px">
 <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; padding: 2px 4px" role="group" aria-label="Map layers">
-<span style="font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #4A5568; margin-right: 4px">Show</span>
+<span style="font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin-right: 4px">Show</span>
 <sc-for list="{{layerChips}}" as="l" hint-placeholder-count="7">
-<button class="chip" type="button" onClick="{{l.pick}}" aria-pressed="{{l.on}}" style="min-height: 34px; display: inline-flex; align-items: center; gap: 7px; padding: 0 11px; border-radius: 8px; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; border: 1px solid {{l.border}}; background: {{l.bg}}; color: #14213D">
-<span aria-hidden="true" style="width: 9px; height: 9px; border-radius: {{l.radius}}; background: {{l.swatch}}; opacity: {{l.op}}"></span>{{l.label}}
+<button class="chip" type="button" onClick="{{l.pick}}" aria-pressed="{{l.on}}" style="min-height: 34px; display: inline-flex; align-items: center; gap: 7px; padding: 0 11px; border-radius: 8px; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; border: 1px solid {{l.border}}; background: {{l.bg}}; color: var(--ink)">
+<span class="swatch" aria-hidden="true" style="width: 9px; height: 9px; border-radius: {{l.radius}}; background: {{l.swatch}}; opacity: {{l.op}}"></span>{{l.label}}
 </button>
 </sc-for>
 </div>
 
-<div class="mapbox" ref="{{mapRef}}" aria-label="Map of Paris. Drag or use the arrow keys to move, scroll, pinch or press plus and minus to zoom." style="position: relative; height: 620px; border-radius: 12px; overflow: hidden; background: #F1F3F4">
-<svg viewBox="{{viewBox}}" preserveAspectRatio="xMidYMid meet" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block">
+<div class="mapbox" ref="{{mapRef}}" aria-label="Map of Paris. Drag or use the arrow keys to move, scroll, pinch or press plus and minus to zoom." style="position: relative; height: 620px; border-radius: 12px; overflow: hidden; background: var(--map)">
+<svg class="basemap" viewBox="{{viewBox}}" preserveAspectRatio="xMidYMid meet" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block">
 <image href="tiles/t0.5_0_0.webp" x="0" y="0" width="4660" height="2720" preserveAspectRatio="none"></image>
 <sc-for list="{{tiles}}" as="t" hint-placeholder-count="0">
 <image href="{{t.u}}" x="{{t.x}}" y="{{t.y}}" width="{{t.w}}" height="{{t.h}}" preserveAspectRatio="none"></image>
 </sc-for>
+</svg>
+<svg viewBox="{{viewBox}}" preserveAspectRatio="xMidYMid meet" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block">
 <sc-for list="{{arrs}}" as="a" hint-placeholder-count="0">
 <path class="arr" d="{{a.d}}" fill="{{a.fill}}" onClick="{{a.pick}}" style="stroke: {{a.stroke}}; stroke-width: {{a.sw}}; stroke-dasharray: {{a.dash}}; stroke-linejoin: round"><title>{{a.title}}</title></path>
 </sc-for>
 <sc-for list="{{arrLabels}}" as="a" hint-placeholder-count="0">
-<text x="{{a.lx}}" y="{{a.ly}}" style="font-family: 'Space Grotesk', Inter, sans-serif; font-size: {{a.fs}}px; font-weight: 700; fill: #5B6B85; text-anchor: middle; dominant-baseline: middle; paint-order: stroke; stroke: #FFFFFF; stroke-width: {{a.halo}}px; stroke-linejoin: round; pointer-events: none">{{a.short}}</text>
+<text x="{{a.lx}}" y="{{a.ly}}" style="font-family: 'Space Grotesk', Inter, sans-serif; font-size: {{a.fs}}px; font-weight: 700; fill: var(--arr); text-anchor: middle; dominant-baseline: middle; paint-order: stroke; stroke: var(--card); stroke-width: {{a.halo}}px; stroke-linejoin: round; pointer-events: none">{{a.short}}</text>
 </sc-for>
 <sc-for list="{{streets}}" as="s" hint-placeholder-count="0">
-<text x="{{s.x}}" y="{{s.y}}" transform="rotate({{s.a}} {{s.x}} {{s.y}})" style="font-family: Inter, sans-serif; font-size: {{s.fs}}px; font-weight: 500; fill: #4F5668; text-anchor: middle; dominant-baseline: middle; paint-order: stroke; stroke: #FFFFFF; stroke-width: {{s.halo}}px; stroke-linejoin: round; pointer-events: none">{{s.n}}</text>
+<text x="{{s.x}}" y="{{s.y}}" transform="rotate({{s.a}} {{s.x}} {{s.y}})" style="font-family: Inter, sans-serif; font-size: {{s.fs}}px; font-weight: 500; fill: var(--street); text-anchor: middle; dominant-baseline: middle; paint-order: stroke; stroke: var(--card); stroke-width: {{s.halo}}px; stroke-linejoin: round; pointer-events: none">{{s.n}}</text>
 </sc-for>
 <sc-for list="{{pois}}" as="p" hint-placeholder-count="0">
-<rect class="poi" x="{{p.rx}}" y="{{p.ry}}" width="{{p.size}}" height="{{p.size}}" rx="{{p.round}}" onClick="{{p.pick}}" style="fill: {{p.fill}}; stroke: #FFFFFF; stroke-width: {{p.sw}}"><title>{{p.name}}</title></rect>
+<rect class="poi" x="{{p.rx}}" y="{{p.ry}}" width="{{p.size}}" height="{{p.size}}" rx="{{p.round}}" onClick="{{p.pick}}" style="fill: {{p.fill}}; stroke: var(--card); stroke-width: {{p.sw}}"><title>{{p.name}}</title></rect>
 </sc-for>
 <sc-for list="{{poiLabels}}" as="p" hint-placeholder-count="0">
-<text x="{{p.tx}}" y="{{p.ty}}" style="font-family: Inter, sans-serif; font-size: {{p.fs}}px; font-weight: 700; font-style: italic; fill: {{p.fill}}; dominant-baseline: middle; paint-order: stroke; stroke: #FFFFFF; stroke-width: {{p.halo}}px; stroke-linejoin: round; pointer-events: none">{{p.name}}</text>
+<text x="{{p.tx}}" y="{{p.ty}}" style="font-family: Inter, sans-serif; font-size: {{p.fs}}px; font-weight: 700; font-style: italic; fill: {{p.fill}}; dominant-baseline: middle; paint-order: stroke; stroke: var(--card); stroke-width: {{p.halo}}px; stroke-linejoin: round; pointer-events: none">{{p.name}}</text>
 </sc-for>
 <sc-for list="{{pins}}" as="p" hint-placeholder-count="0">
-<circle class="pin" cx="{{p.x}}" cy="{{p.y}}" r="{{p.r}}" onClick="{{p.pick}}" style="fill: {{p.color}}; stroke: #FFFFFF; stroke-width: {{p.sw}}; opacity: {{p.op}}"><title>{{p.name}}</title></circle>
+<circle class="pin" cx="{{p.x}}" cy="{{p.y}}" r="{{p.r}}" onClick="{{p.pick}}" style="fill: {{p.color}}; stroke: var(--card); stroke-width: {{p.sw}}; opacity: {{p.op}}"><title>{{p.name}}</title></circle>
 </sc-for>
 <sc-for list="{{pinLabels}}" as="p" hint-placeholder-count="0">
-<text x="{{p.tx}}" y="{{p.ty}}" style="font-family: Inter, sans-serif; font-size: {{p.fs}}px; font-weight: 600; fill: #14213D; dominant-baseline: middle; paint-order: stroke; stroke: #FFFFFF; stroke-width: {{p.halo}}px; stroke-linejoin: round; pointer-events: none">{{p.name}}</text>
+<text x="{{p.tx}}" y="{{p.ty}}" style="font-family: Inter, sans-serif; font-size: {{p.fs}}px; font-weight: 600; fill: var(--ink); dominant-baseline: middle; paint-order: stroke; stroke: var(--card); stroke-width: {{p.halo}}px; stroke-linejoin: round; pointer-events: none">{{p.name}}</text>
 </sc-for>
 <sc-if value="{{hasMark}}" hint-placeholder-val="{{ false }}">
-<circle cx="{{mark.x}}" cy="{{mark.y}}" r="{{mark.ring}}" style="fill: none; stroke: #14213D; stroke-width: {{mark.rw}}; pointer-events: none"></circle>
-<text x="{{mark.x}}" y="{{mark.ty}}" style="font-family: Inter, sans-serif; font-size: {{mark.fs}}px; font-weight: 700; fill: #14213D; text-anchor: middle; paint-order: stroke; stroke: #FFFFFF; stroke-width: {{mark.halo}}px; stroke-linejoin: round; pointer-events: none">{{mark.name}}</text>
+<circle cx="{{mark.x}}" cy="{{mark.y}}" r="{{mark.ring}}" style="fill: none; stroke: var(--ink); stroke-width: {{mark.rw}}; pointer-events: none"></circle>
+<text x="{{mark.x}}" y="{{mark.ty}}" style="font-family: Inter, sans-serif; font-size: {{mark.fs}}px; font-weight: 700; fill: var(--ink); text-anchor: middle; paint-order: stroke; stroke: var(--card); stroke-width: {{mark.halo}}px; stroke-linejoin: round; pointer-events: none">{{mark.name}}</text>
 </sc-if>
 </svg>
 
 <div style="position: absolute; top: 12px; right: 12px; display: flex; flex-direction: column; gap: 8px; align-items: flex-end">
-<div style="display: flex; flex-direction: column; background: #FFFFFF; border: 1px solid #C5CEDB; border-radius: 10px; overflow: hidden; box-shadow: 0 2px 8px rgba(20,33,61,0.12)">
-<button type="button" onClick="{{zoomInBtn}}" aria-label="Zoom in" style="width: 44px; height: 44px; border: 0; border-bottom: 1px solid #E3E8EF; background: #FFFFFF; cursor: pointer; display: flex; align-items: center; justify-content: center; color: #14213D"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" style="fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round"><path d="M9 3v12M3 9h12"></path></svg></button>
-<button type="button" onClick="{{zoomOutBtn}}" aria-label="Zoom out" style="width: 44px; height: 44px; border: 0; background: #FFFFFF; cursor: pointer; display: flex; align-items: center; justify-content: center; color: #14213D"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" style="fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round"><path d="M3 9h12"></path></svg></button>
+<div style="display: flex; flex-direction: column; background: var(--card); border: 1px solid var(--field); border-radius: 10px; overflow: hidden; box-shadow: 0 2px 8px var(--shadow)">
+<button type="button" onClick="{{zoomInBtn}}" aria-label="Zoom in" style="width: 44px; height: 44px; border: 0; border-bottom: 1px solid var(--line); background: var(--card); cursor: pointer; display: flex; align-items: center; justify-content: center; color: var(--ink)"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" style="fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round"><path d="M9 3v12M3 9h12"></path></svg></button>
+<button type="button" onClick="{{zoomOutBtn}}" aria-label="Zoom out" style="width: 44px; height: 44px; border: 0; background: var(--card); cursor: pointer; display: flex; align-items: center; justify-content: center; color: var(--ink)"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" style="fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round"><path d="M3 9h12"></path></svg></button>
 </div>
-<button type="button" onClick="{{resetBtn}}" style="min-height: 36px; padding: 0 12px; border: 1px solid #C5CEDB; border-radius: 10px; background: #FFFFFF; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; color: #14213D; box-shadow: 0 2px 8px rgba(20,33,61,0.12)">Whole city</button>
-<button type="button" onClick="{{quarterBtn}}" style="min-height: 36px; padding: 0 12px; border: 1px solid #C5CEDB; border-radius: 10px; background: #FFFFFF; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; color: #14213D; box-shadow: 0 2px 8px rgba(20,33,61,0.12)">Embassy quarter</button>
-</div>
-
-<div aria-hidden="true" style="position: absolute; left: 12px; bottom: 12px; background: rgba(255,255,255,0.92); border-radius: 8px; padding: 6px 10px; display: flex; flex-direction: column; gap: 4px; pointer-events: none">
-<span style="font-size: 12px; font-weight: 600; color: #14213D">{{scaleLabel}}</span>
-<span style="display: block; height: 6px; width: {{scalePx}}px; border: 2px solid #14213D; border-top: 0; box-sizing: border-box"></span>
-</div>
-<div aria-hidden="true" style="position: absolute; right: 12px; bottom: 12px; background: rgba(255,255,255,0.92); border-radius: 8px; padding: 6px 10px; font-size: 12px; color: #3B4658; pointer-events: none">Zoom ×{{zoomLabel}} · double-click to zoom in</div>
+<button type="button" onClick="{{resetBtn}}" style="min-height: 36px; padding: 0 12px; border: 1px solid var(--field); border-radius: 10px; background: var(--card); font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; color: var(--ink); box-shadow: 0 2px 8px var(--shadow)">Whole city</button>
+<button type="button" onClick="{{quarterBtn}}" style="min-height: 36px; padding: 0 12px; border: 1px solid var(--field); border-radius: 10px; background: var(--card); font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; color: var(--ink); box-shadow: 0 2px 8px var(--shadow)">Embassy quarter</button>
 </div>
 
-<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 16px; padding: 0 6px 2px; font-size: 12px; color: #4A5568">
+<div aria-hidden="true" style="position: absolute; left: 12px; bottom: 12px; background: var(--glass); border-radius: 8px; padding: 6px 10px; display: flex; flex-direction: column; gap: 4px; pointer-events: none">
+<span style="font-size: 12px; font-weight: 600; color: var(--ink)">{{scaleLabel}}</span>
+<span style="display: block; height: 6px; width: {{scalePx}}px; border: 2px solid var(--ink); border-top: 0; box-sizing: border-box"></span>
+</div>
+<div aria-hidden="true" style="position: absolute; right: 12px; bottom: 12px; background: var(--glass); border-radius: 8px; padding: 6px 10px; font-size: 12px; color: var(--text2); pointer-events: none">Zoom ×{{zoomLabel}} · double-click to zoom in</div>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 16px; padding: 0 6px 2px; font-size: 12px; color: var(--muted)">
 <span>Showing {{shown}} of {{total}} embassies. Circles are embassies, squares are landmarks.</span>
 <span>Base map: <a href="https://commons.wikimedia.org/wiki/File:Map_of_Paris_-_OSM_2020.svg" target="_blank" rel="noopener">Map of Paris – OSM 2020</a> by Paris 16, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a>, converted to image tiles · Data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a> · Boundaries: Ville de Paris</span>
 </div>
 </section>
 
-<aside style="flex: 1 1 360px; max-width: 100%; background: #FFFFFF; border: 1px solid #DCE2EA; border-radius: 18px; padding: 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 16px">
+<aside style="flex: 1 1 360px; max-width: 100%; background: var(--card); border: 1px solid var(--line2); border-radius: 18px; padding: 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 16px">
 
 <sc-if value="{{showProfile}}" hint-placeholder-val="{{ false }}">
 <div style="display: flex; flex-direction: column; gap: 16px">
-<button type="button" onClick="{{clearSel}}" style="align-self: flex-start; min-height: 36px; padding: 0 12px; border: 1px solid #C5CEDB; border-radius: 8px; background: #FFFFFF; font: inherit; font-size: 13px; font-weight: 600; color: #3B4658; cursor: pointer">← Back</button>
+<button type="button" onClick="{{clearSel}}" style="align-self: flex-start; min-height: 36px; padding: 0 12px; border: 1px solid var(--field); border-radius: 8px; background: var(--card); font: inherit; font-size: 13px; font-weight: 600; color: var(--text2); cursor: pointer">← Back</button>
 <div style="display: flex; align-items: center; gap: 14px">
-<div aria-hidden="true" style="flex: none; width: 52px; height: 52px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 700; color: #FFFFFF; background: {{sel.color}}">{{sel.iso}}</div>
+<div aria-hidden="true" style="flex: none; width: 52px; height: 52px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 700; color: var(--card); background: {{sel.color}}">{{sel.iso}}</div>
 <div style="display: flex; flex-direction: column; gap: 2px; min-width: 0">
-<p style="margin: 0; font-size: 13px; font-weight: 600; color: #4A5568">Embassy of</p>
+<p style="margin: 0; font-size: 13px; font-weight: 600; color: var(--muted)">Embassy of</p>
 <h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 28px; line-height: 1.1">{{sel.name}}</h2>
 </div>
 </div>
 <dl style="margin: 0; display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 8px 12px; font-size: 14px; line-height: 1.4">
-<dt style="color: #4A5568; font-weight: 600">Region</dt><dd style="margin: 0">{{sel.regName}}</dd>
-<dt style="color: #4A5568; font-weight: 600">Located in</dt><dd style="margin: 0">{{sel.where}}</dd>
-<dt style="color: #4A5568; font-weight: 600">Address</dt><dd style="margin: 0">{{sel.addrText}}</dd>
-<dt style="color: #4A5568; font-weight: 600">Near</dt><dd style="margin: 0">{{sel.near}}</dd>
+<dt style="color: var(--muted); font-weight: 600">Region</dt><dd style="margin: 0">{{sel.regName}}</dd>
+<dt style="color: var(--muted); font-weight: 600">Located in</dt><dd style="margin: 0">{{sel.where}}</dd>
+<dt style="color: var(--muted); font-weight: 600">Address</dt><dd style="margin: 0">{{sel.addrText}}</dd>
+<dt style="color: var(--muted); font-weight: 600">Near</dt><dd style="margin: 0">{{sel.near}}</dd>
 </dl>
-<div style="background: #F3F6FB; border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 6px">
-<p style="margin: 0; font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #4A5568">Mission focus</p>
+<div style="background: var(--soft); border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 6px">
+<p style="margin: 0; font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted)">Mission focus</p>
 <p style="margin: 0; font-size: 15px; line-height: 1.55">{{sel.blurb}}</p>
 </div>
 <div style="display: flex; flex-direction: column; gap: 10px">
-<p style="margin: 0; font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #4A5568">Priority areas with France</p>
+<p style="margin: 0; font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted)">Priority areas with France</p>
 <sc-for list="{{selTags}}" as="t" hint-placeholder-count="3">
 <div style="display: flex; gap: 12px; align-items: flex-start">
-<span style="flex: none; min-width: 34px; height: 26px; padding: 0 6px; box-sizing: border-box; border-radius: 6px; background: #14213D; color: #FFFFFF; font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center">{{t.code}}</span>
-<div style="display: flex; flex-direction: column; gap: 2px"><strong style="font-size: 14px">{{t.label}}</strong><span style="font-size: 13px; line-height: 1.45; color: #3B4658">{{t.desc}}</span></div>
+<span style="flex: none; min-width: 34px; height: 26px; padding: 0 6px; box-sizing: border-box; border-radius: 6px; background: var(--ink); color: var(--card); font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center">{{t.code}}</span>
+<div style="display: flex; flex-direction: column; gap: 2px"><strong style="font-size: 14px">{{t.label}}</strong><span style="font-size: 13px; line-height: 1.45; color: var(--text2)">{{t.desc}}</span></div>
 </div>
 </sc-for>
 </div>
 <a href="{{sel.osm}}" target="_blank" rel="noopener" style="font-size: 14px; font-weight: 600">View the location on OpenStreetMap ↗</a>
 <sc-if value="{{sel.approx}}" hint-placeholder-val="{{ false }}">
-<p style="margin: 0; font-size: 12px; color: #4A5568">Pin placed from the street address, so the position is approximate.</p>
+<p style="margin: 0; font-size: 12px; color: var(--muted)">Pin placed from the street address, so the position is approximate.</p>
 </sc-if>
 </div>
 </sc-if>
 
 <sc-if value="{{showPoi}}" hint-placeholder-val="{{ false }}">
 <div style="display: flex; flex-direction: column; gap: 14px">
-<button type="button" onClick="{{clearPoi}}" style="align-self: flex-start; min-height: 36px; padding: 0 12px; border: 1px solid #C5CEDB; border-radius: 8px; background: #FFFFFF; font: inherit; font-size: 13px; font-weight: 600; color: #3B4658; cursor: pointer">← Back</button>
+<button type="button" onClick="{{clearPoi}}" style="align-self: flex-start; min-height: 36px; padding: 0 12px; border: 1px solid var(--field); border-radius: 8px; background: var(--card); font: inherit; font-size: 13px; font-weight: 600; color: var(--text2); cursor: pointer">← Back</button>
 <div style="display: flex; flex-direction: column; gap: 4px">
-<p style="margin: 0; font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #4A5568">{{poiSel.catLabel}}</p>
+<p style="margin: 0; font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted)">{{poiSel.catLabel}}</p>
 <h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 28px; line-height: 1.1">{{poiSel.name}}</h2>
 </div>
-<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #26324A">{{poiSel.desc}}</p>
+<p style="margin: 0; font-size: 15px; line-height: 1.55; color: var(--text3)">{{poiSel.desc}}</p>
 <sc-if value="{{poiHasMem}}" hint-placeholder-val="{{ false }}">
 <div style="display: flex; flex-direction: column; gap: 6px">
-<p style="margin: 0; font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #4A5568">{{poiSel.memT}} · {{poiMemCount}}</p>
-<div style="display: flex; flex-direction: column; max-height: 300px; overflow-y: auto; border-top: 1px solid #E3E8EF">
+<p style="margin: 0; font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted)">{{poiSel.memT}} · {{poiMemCount}}</p>
+<div style="display: flex; flex-direction: column; max-height: 300px; overflow-y: auto; border-top: 1px solid var(--line)">
 <sc-for list="{{poiMem}}" as="e" hint-placeholder-count="5">
-<button class="row" type="button" onClick="{{e.pick}}" style="display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 4px 8px; border: 0; border-bottom: 1px solid #E3E8EF; background: transparent; font: inherit; text-align: left; cursor: pointer; color: #14213D">
+<button class="row" type="button" onClick="{{e.pick}}" style="display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 4px 8px; border: 0; border-bottom: 1px solid var(--line); background: transparent; font: inherit; text-align: left; cursor: pointer; color: var(--ink)">
 <span aria-hidden="true" style="flex: none; width: 10px; height: 10px; border-radius: 50%; background: {{e.color}}"></span>
 <span style="flex: 1; font-size: 15px; font-weight: 600">{{e.name}}</span>
-<span style="font-size: 12px; color: #4A5568">{{e.meta}}</span>
+<span style="font-size: 12px; color: var(--muted)">{{e.meta}}</span>
 </button>
 </sc-for>
 </div>
 </div>
 </sc-if>
 <div style="display: flex; flex-direction: column; gap: 6px">
-<p style="margin: 0; font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #4A5568">{{poiSel.nearTitle}}</p>
-<div style="display: flex; flex-direction: column; border-top: 1px solid #E3E8EF">
+<p style="margin: 0; font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted)">{{poiSel.nearTitle}}</p>
+<div style="display: flex; flex-direction: column; border-top: 1px solid var(--line)">
 <sc-for list="{{poiNear}}" as="e" hint-placeholder-count="5">
-<button class="row" type="button" onClick="{{e.pick}}" style="display: flex; align-items: center; gap: 12px; min-height: 46px; padding: 6px 8px; border: 0; border-bottom: 1px solid #E3E8EF; background: transparent; font: inherit; text-align: left; cursor: pointer; color: #14213D">
+<button class="row" type="button" onClick="{{e.pick}}" style="display: flex; align-items: center; gap: 12px; min-height: 46px; padding: 6px 8px; border: 0; border-bottom: 1px solid var(--line); background: transparent; font: inherit; text-align: left; cursor: pointer; color: var(--ink)">
 <span aria-hidden="true" style="flex: none; width: 10px; height: 10px; border-radius: 50%; background: {{e.color}}"></span>
 <span style="flex: 1; font-size: 15px; font-weight: 600">{{e.name}}</span>
-<span style="font-size: 12px; color: #4A5568">{{e.meta}}</span>
+<span style="font-size: 12px; color: var(--muted)">{{e.meta}}</span>
 </button>
 </sc-for>
 </div>
@@ -201,19 +212,19 @@ input:focus-visible,button:focus-visible,a:focus-visible,.mapbox:focus-visible{o
 <sc-if value="{{showList}}" hint-placeholder-val="{{ false }}">
 <div style="display: flex; flex-direction: column; gap: 12px">
 <sc-if value="{{hasArr}}" hint-placeholder-val="{{ false }}">
-<button type="button" onClick="{{clearArr}}" style="align-self: flex-start; min-height: 36px; padding: 0 12px; border: 1px solid #C5CEDB; border-radius: 8px; background: #FFFFFF; font: inherit; font-size: 13px; font-weight: 600; color: #3B4658; cursor: pointer">← Back to overview</button>
+<button type="button" onClick="{{clearArr}}" style="align-self: flex-start; min-height: 36px; padding: 0 12px; border: 1px solid var(--field); border-radius: 8px; background: var(--card); font: inherit; font-size: 13px; font-weight: 600; color: var(--text2); cursor: pointer">← Back to overview</button>
 </sc-if>
 <div style="display: flex; flex-direction: column; gap: 4px">
-<p style="margin: 0; font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #4A5568">{{listKicker}}</p>
+<p style="margin: 0; font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted)">{{listKicker}}</p>
 <h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 26px; line-height: 1.15">{{listTitle}}</h2>
-<p style="margin: 0; font-size: 14px; color: #3B4658">{{listSub}}</p>
+<p style="margin: 0; font-size: 14px; color: var(--text2)">{{listSub}}</p>
 </div>
-<div style="display: flex; flex-direction: column; max-height: 560px; overflow-y: auto; border-top: 1px solid #E3E8EF">
+<div style="display: flex; flex-direction: column; max-height: 560px; overflow-y: auto; border-top: 1px solid var(--line)">
 <sc-for list="{{listItems}}" as="e" hint-placeholder-count="8">
-<button class="row" type="button" onClick="{{e.pick}}" style="display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 6px 8px; border: 0; border-bottom: 1px solid #E3E8EF; background: transparent; font: inherit; text-align: left; cursor: pointer; color: #14213D">
+<button class="row" type="button" onClick="{{e.pick}}" style="display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 6px 8px; border: 0; border-bottom: 1px solid var(--line); background: transparent; font: inherit; text-align: left; cursor: pointer; color: var(--ink)">
 <span aria-hidden="true" style="flex: none; width: 10px; height: 10px; border-radius: 50%; background: {{e.color}}"></span>
 <span style="flex: 1; font-size: 15px; font-weight: 600">{{e.name}}</span>
-<span style="font-size: 12px; color: #4A5568">{{e.meta}}</span>
+<span style="font-size: 12px; color: var(--muted)">{{e.meta}}</span>
 </button>
 </sc-for>
 </div>
@@ -224,24 +235,24 @@ input:focus-visible,button:focus-visible,a:focus-visible,.mapbox:focus-visible{o
 <div style="display: flex; flex-direction: column; gap: 18px">
 <div style="display: flex; flex-direction: column; gap: 6px">
 <h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 26px; line-height: 1.15">Where diplomats work</h2>
-<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #3B4658">Most embassies sit in the west of Paris, close to the Élysée Palace and the Foreign Ministry at the Quai d'Orsay. The 16th arrondissement alone has more than half of them. Click a square to explore a landmark or an international organisation, such as UNESCO or the OECD, and its member states.</p>
+<p style="margin: 0; font-size: 15px; line-height: 1.55; color: var(--text2)">Most embassies sit in the west of Paris, close to the Élysée Palace and the Foreign Ministry at the Quai d'Orsay. The 16th arrondissement alone has more than half of them. Click a square to explore a landmark or an international organisation, such as UNESCO or the OECD, and its member states.</p>
 </div>
 <div style="display: flex; flex-direction: column; gap: 8px">
-<p style="margin: 0; font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #4A5568">Browse by arrondissement</p>
+<p style="margin: 0; font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted)">Browse by arrondissement</p>
 <div style="display: flex; flex-wrap: wrap; gap: 8px">
 <sc-for list="{{arrChips}}" as="c" hint-placeholder-count="6">
-<button class="chip" type="button" onClick="{{c.pick}}" style="min-height: 44px; padding: 0 14px; border: 1px solid #C5CEDB; border-radius: 10px; background: #FFFFFF; font: inherit; font-size: 14px; cursor: pointer; color: #14213D; display: inline-flex; align-items: center; gap: 8px"><strong>{{c.label}}</strong><span style="color: #4A5568">{{c.count}}</span></button>
+<button class="chip" type="button" onClick="{{c.pick}}" style="min-height: 44px; padding: 0 14px; border: 1px solid var(--field); border-radius: 10px; background: var(--card); font: inherit; font-size: 14px; cursor: pointer; color: var(--ink); display: inline-flex; align-items: center; gap: 8px"><strong>{{c.label}}</strong><span style="color: var(--muted)">{{c.count}}</span></button>
 </sc-for>
 </div>
 </div>
 <div style="display: flex; flex-direction: column; gap: 8px">
-<p style="margin: 0; font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #4A5568">Start with a landmark mission</p>
-<div style="display: flex; flex-direction: column; border-top: 1px solid #E3E8EF">
+<p style="margin: 0; font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted)">Start with a landmark mission</p>
+<div style="display: flex; flex-direction: column; border-top: 1px solid var(--line)">
 <sc-for list="{{picks}}" as="e" hint-placeholder-count="5">
-<button class="row" type="button" onClick="{{e.pick}}" style="display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 6px 8px; border: 0; border-bottom: 1px solid #E3E8EF; background: transparent; font: inherit; text-align: left; cursor: pointer; color: #14213D">
+<button class="row" type="button" onClick="{{e.pick}}" style="display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 6px 8px; border: 0; border-bottom: 1px solid var(--line); background: transparent; font: inherit; text-align: left; cursor: pointer; color: var(--ink)">
 <span aria-hidden="true" style="flex: none; width: 10px; height: 10px; border-radius: 50%; background: {{e.color}}"></span>
 <span style="flex: 1; font-size: 15px; font-weight: 600">{{e.name}}</span>
-<span style="font-size: 12px; color: #4A5568">{{e.hook}}</span>
+<span style="font-size: 12px; color: var(--muted)">{{e.hook}}</span>
 </button>
 </sc-for>
 </div>
@@ -252,21 +263,21 @@ input:focus-visible,button:focus-visible,a:focus-visible,.mapbox:focus-visible{o
 </aside>
 </div>
 
-<section style="background: #FFFFFF; border: 1px solid #DCE2EA; border-radius: 18px; padding: 28px; display: flex; flex-direction: column; gap: 20px">
+<section style="background: var(--card); border: 1px solid var(--line2); border-radius: 18px; padding: 28px; display: flex; flex-direction: column; gap: 20px">
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 8px 24px">
 <div style="display: flex; flex-direction: column; gap: 6px; max-width: 760px">
-<p style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #4A5568">The G20 seen from Paris</p>
+<p style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted)">The G20 seen from Paris</p>
 <h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 32px; line-height: 1.1">19 countries, the EU and the African Union</h2>
-<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #3B4658">France is a G20 member too. In 2026 the United States holds the G20 presidency and France holds the G7 presidency, with the leaders' summit in Évian in June. Click an arrondissement in the table to find that embassy on the map.</p>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: var(--text2)">France is a G20 member too. In 2026 the United States holds the G20 presidency and France holds the G7 presidency, with the leaders' summit in Évian in June. Click any row in the table to select that member on the map.</p>
 </div>
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: 12px">
-<div style="flex: 1 1 200px; background: #F3F6FB; border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 4px"><strong style="font-family: 'Space Grotesk', sans-serif; font-size: 30px; line-height: 1.1">88%</strong><span style="font-size: 14px; line-height: 1.45; color: #3B4658">of world GDP and 79% of the world's population, counting every EU and African Union member</span></div>
-<div style="flex: 1 1 200px; background: #F3F6FB; border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 4px"><strong style="font-family: 'Space Grotesk', sans-serif; font-size: 30px; line-height: 1.1">€326 bn</strong><span style="font-size: 14px; line-height: 1.45; color: #3B4658">of French goods sold to the rest of the EU in 2025, 53% of all French exports (€610 bn)</span></div>
-<div style="flex: 1 1 200px; background: #FDF3EA; border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 4px"><strong style="font-family: 'Space Grotesk', sans-serif; font-size: 30px; line-height: 1.1; color: #9A4A0B">−€50.7 bn</strong><span style="font-size: 14px; line-height: 1.45; color: #3B4658">trade deficit with China, France's largest with a G20 member</span></div>
-<div style="flex: 1 1 200px; background: #EEF3FC; border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 4px"><strong style="font-family: 'Space Grotesk', sans-serif; font-size: 30px; line-height: 1.1; color: #1F4AB8">+€13.0 bn</strong><span style="font-size: 14px; line-height: 1.45; color: #3B4658">trade surplus with the United Kingdom, France's largest with a G20 member</span></div>
+<div style="flex: 1 1 200px; background: var(--soft); border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 4px"><strong style="font-family: 'Space Grotesk', sans-serif; font-size: 30px; line-height: 1.1">88%</strong><span style="font-size: 14px; line-height: 1.45; color: var(--text2)">of world GDP and 79% of the world's population, counting every EU and African Union member</span></div>
+<div style="flex: 1 1 200px; background: var(--soft); border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 4px"><strong style="font-family: 'Space Grotesk', sans-serif; font-size: 30px; line-height: 1.1">€326 bn</strong><span style="font-size: 14px; line-height: 1.45; color: var(--text2)">of French goods sold to the rest of the EU in 2025, 53% of all French exports (€610 bn)</span></div>
+<div style="flex: 1 1 200px; background: var(--neg-soft); border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 4px"><strong style="font-family: 'Space Grotesk', sans-serif; font-size: 30px; line-height: 1.1; color: var(--neg)">−€50.7 bn</strong><span style="font-size: 14px; line-height: 1.45; color: var(--text2)">trade deficit with China, France's largest with a G20 member</span></div>
+<div style="flex: 1 1 200px; background: var(--pos-soft); border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 4px"><strong style="font-family: 'Space Grotesk', sans-serif; font-size: 30px; line-height: 1.1; color: var(--pos)">+€13.0 bn</strong><span style="font-size: 14px; line-height: 1.45; color: var(--text2)">trade surplus with the United Kingdom, France's largest with a G20 member</span></div>
 </div>
-<div style="overflow-x: auto; border: 1px solid #E3E8EF; border-radius: 12px">
+<div style="overflow-x: auto; border: 1px solid var(--line); border-radius: 12px">
 <table class="g20" style="width: 100%; min-width: 860px">
 <thead><tr>
 <th scope="col" style="width: 21%; text-align: left">Member</th>
@@ -279,31 +290,31 @@ input:focus-visible,button:focus-visible,a:focus-visible,.mapbox:focus-visible{o
 <th scope="col" style="width: 10%; text-align: right">Population<br><span class="u">millions</span></th>
 </tr></thead>
 <tbody>
-<tr><th scope="row" class="name"><span class="nm">European Union</span><span class="sub">Bloc · 27 member states</span></th><td><button class="go" type="button" onClick="{{go.EUH}}" aria-label="Show EU House on the map">EU House · 7e <span aria-hidden="true">↗</span></button></td><td class="n">325.8</td><td class="n">351.0</td><td class="n"><span class="bal neg">−25.2</span></td><td class="n">21.33</td><td class="n">47.2</td><td class="n">452.0</td></tr>
-<tr><th scope="row" class="name"><span class="nm">Germany</span></th><td><button class="go" type="button" onClick="{{go.DE}}" aria-label="Show the embassy of Germany on the map">8e <span aria-hidden="true">↗</span></button></td><td class="n">81.5</td><td class="n">87.4</td><td class="n"><span class="bal neg">−5.9</span></td><td class="n">5.12</td><td class="n">61.3</td><td class="n">83.5</td></tr>
-<tr><th scope="row" class="name"><span class="nm">United States</span></th><td><button class="go" type="button" onClick="{{go.US}}" aria-label="Show the embassy of United States on the map">8e <span aria-hidden="true">↗</span></button></td><td class="n">49.6</td><td class="n">55.9</td><td class="n"><span class="bal neg">−6.3</span></td><td class="n">30.77</td><td class="n">90.0</td><td class="n">341.8</td></tr>
-<tr><th scope="row" class="name"><span class="nm">Italy</span></th><td><button class="go" type="button" onClick="{{go.IT}}" aria-label="Show the embassy of Italy on the map">7e <span aria-hidden="true">↗</span></button></td><td class="n">48.4</td><td class="n">54.9</td><td class="n"><span class="bal neg">−6.5</span></td><td class="n">2.56</td><td class="n">43.4</td><td class="n">58.9</td></tr>
-<tr><th scope="row" class="name"><span class="nm">China</span></th><td><button class="go" type="button" onClick="{{go.CN}}" aria-label="Show the embassy of China on the map">8e <span aria-hidden="true">↗</span></button></td><td class="n">23.9</td><td class="n">74.6</td><td class="n"><span class="bal neg">−50.7</span></td><td class="n">19.50</td><td class="n">13.9</td><td class="n">1 406.6</td></tr>
-<tr><th scope="row" class="name"><span class="nm">United Kingdom</span></th><td><button class="go" type="button" onClick="{{go.GB}}" aria-label="Show the embassy of United Kingdom on the map">8e <span aria-hidden="true">↗</span></button></td><td class="n">38.8</td><td class="n">25.8</td><td class="n"><span class="bal pos">+13.0</span></td><td class="n">4.01</td><td class="n">57.7</td><td class="n">69.5</td></tr>
-<tr><th scope="row" class="name"><span class="nm">African Union</span><span class="sub">Bloc · 55 member states</span></th><td><span class="sub">Via member states’ embassies</span></td><td class="n">28.7</td><td class="n">34.9</td><td class="n"><span class="bal neg">−6.2</span></td><td class="n">3.22</td><td class="n">2.1</td><td class="n">1 546.9</td></tr>
-<tr><th scope="row" class="name"><span class="nm">Türkiye</span></th><td><button class="go" type="button" onClick="{{go.TR}}" aria-label="Show the embassy of Türkiye on the map">16e <span aria-hidden="true">↗</span></button></td><td class="n">12.0</td><td class="n">11.6</td><td class="n"><span class="bal pos">+0.4</span></td><td class="n">1.60</td><td class="n">18.7</td><td class="n">85.9</td></tr>
-<tr><th scope="row" class="name"><span class="nm">South Korea</span></th><td><button class="go" type="button" onClick="{{go.KR}}" aria-label="Show the embassy of South Korea on the map">7e <span aria-hidden="true">↗</span></button></td><td class="n">6.1</td><td class="n">12.6</td><td class="n"><span class="bal neg">−6.5</span></td><td class="n">1.88</td><td class="n">36.4</td><td class="n">51.7</td></tr>
-<tr><th scope="row" class="name"><span class="nm">Japan</span></th><td><button class="go" type="button" onClick="{{go.JP}}" aria-label="Show the embassy of Japan on the map">8e <span aria-hidden="true">↗</span></button></td><td class="n">8.5</td><td class="n">8.5</td><td class="n"><span class="bal flat">0.0</span></td><td class="n">4.44</td><td class="n">36.0</td><td class="n">123.4</td></tr>
-<tr><th scope="row" class="name"><span class="nm">India</span></th><td><button class="go" type="button" onClick="{{go.IN}}" aria-label="Show the embassy of India on the map">16e <span aria-hidden="true">↗</span></button></td><td class="n">6.5</td><td class="n">9.7</td><td class="n"><span class="bal neg">−3.2</span></td><td class="n">3.91</td><td class="n">2.7</td><td class="n">1 463.9</td></tr>
-<tr><th scope="row" class="name"><span class="nm">Canada</span></th><td><button class="go" type="button" onClick="{{go.CA}}" aria-label="Show the embassy of Canada on the map">8e <span aria-hidden="true">↗</span></button></td><td class="n">4.5</td><td class="n">4.7</td><td class="n"><span class="bal neg">−0.2</span></td><td class="n">2.32</td><td class="n">55.7</td><td class="n">41.7</td></tr>
-<tr><th scope="row" class="name"><span class="nm">Saudi Arabia</span></th><td><button class="go" type="button" onClick="{{go.SA}}" aria-label="Show the embassy of Saudi Arabia on the map">8e <span aria-hidden="true">↗</span></button></td><td class="n">4.4</td><td class="n">3.9</td><td class="n"><span class="bal pos">+0.5</span></td><td class="n">1.27</td><td class="n">34.4</td><td class="n">37.0</td></tr>
-<tr><th scope="row" class="name"><span class="nm">Brazil</span></th><td><button class="go" type="button" onClick="{{go.BR}}" aria-label="Show the embassy of Brazil on the map">8e <span aria-hidden="true">↗</span></button></td><td class="n">3.9</td><td class="n">3.9</td><td class="n"><span class="bal flat">0.0</span></td><td class="n">2.28</td><td class="n">10.7</td><td class="n">212.8</td></tr>
-<tr><th scope="row" class="name"><span class="nm">Mexico</span></th><td><button class="go" type="button" onClick="{{go.MX}}" aria-label="Show the embassy of Mexico on the map">16e <span aria-hidden="true">↗</span></button></td><td class="n">4.0</td><td class="n">2.9</td><td class="n"><span class="bal pos">+1.1</span></td><td class="n">1.84</td><td class="n">13.9</td><td class="n">131.9</td></tr>
-<tr><th scope="row" class="name"><span class="nm">Russia</span><span class="sub">Trade under EU sanctions</span></th><td><button class="go" type="button" onClick="{{go.RU}}" aria-label="Show the embassy of Russia on the map">16e <span aria-hidden="true">↗</span></button></td><td class="n">1.9</td><td class="n">4.0</td><td class="n"><span class="bal neg">−2.1</span></td><td class="n">2.56</td><td class="n">17.5</td><td class="n">143.5</td></tr>
-<tr><th scope="row" class="name"><span class="nm">Australia</span></th><td><button class="go" type="button" onClick="{{go.AU}}" aria-label="Show the embassy of Australia on the map">15e <span aria-hidden="true">↗</span></button></td><td class="n">3.7</td><td class="n">1.4</td><td class="n"><span class="bal pos">+2.3</span></td><td class="n">1.80</td><td class="n">65.4</td><td class="n">27.6</td></tr>
-<tr><th scope="row" class="name"><span class="nm">Indonesia</span></th><td><button class="go" type="button" onClick="{{go.ID}}" aria-label="Show the embassy of Indonesia on the map">16e <span aria-hidden="true">↗</span></button></td><td class="n">0.9</td><td class="n">2.6</td><td class="n"><span class="bal neg">−1.7</span></td><td class="n">1.45</td><td class="n">5.1</td><td class="n">285.7</td></tr>
-<tr><th scope="row" class="name"><span class="nm">South Africa</span></th><td><button class="go" type="button" onClick="{{go.ZA}}" aria-label="Show the embassy of South Africa on the map">7e <span aria-hidden="true">↗</span></button></td><td class="n">1.6</td><td class="n">1.6</td><td class="n"><span class="bal flat">0.0</span></td><td class="n">0.45</td><td class="n">6.9</td><td class="n">64.7</td></tr>
-<tr><th scope="row" class="name"><span class="nm">Argentina</span></th><td><button class="go" type="button" onClick="{{go.AR}}" aria-label="Show the embassy of Argentina on the map">16e <span aria-hidden="true">↗</span></button></td><td class="n">0.8</td><td class="n">0.4</td><td class="n"><span class="bal pos">+0.4</span></td><td class="n">0.69</td><td class="n">14.9</td><td class="n">45.9</td></tr>
+<tr onClick="{{go.EUH}}"><th scope="row" class="name"><span class="nm">European Union</span><span class="sub">Bloc · 27 member states</span></th><td><button class="go" type="button" aria-label="Show EU House on the map">EU House · 7e <span aria-hidden="true">↗</span></button></td><td class="n">325.8</td><td class="n">351.0</td><td class="n"><span class="bal neg">−25.2</span></td><td class="n">21.33</td><td class="n">47.2</td><td class="n">452.0</td></tr>
+<tr onClick="{{go.DE}}"><th scope="row" class="name"><span class="nm">Germany</span></th><td><button class="go" type="button" aria-label="Show the embassy of Germany on the map">8e <span aria-hidden="true">↗</span></button></td><td class="n">81.5</td><td class="n">87.4</td><td class="n"><span class="bal neg">−5.9</span></td><td class="n">5.12</td><td class="n">61.3</td><td class="n">83.5</td></tr>
+<tr onClick="{{go.US}}"><th scope="row" class="name"><span class="nm">United States</span></th><td><button class="go" type="button" aria-label="Show the embassy of United States on the map">8e <span aria-hidden="true">↗</span></button></td><td class="n">49.6</td><td class="n">55.9</td><td class="n"><span class="bal neg">−6.3</span></td><td class="n">30.77</td><td class="n">90.0</td><td class="n">341.8</td></tr>
+<tr onClick="{{go.IT}}"><th scope="row" class="name"><span class="nm">Italy</span></th><td><button class="go" type="button" aria-label="Show the embassy of Italy on the map">7e <span aria-hidden="true">↗</span></button></td><td class="n">48.4</td><td class="n">54.9</td><td class="n"><span class="bal neg">−6.5</span></td><td class="n">2.56</td><td class="n">43.4</td><td class="n">58.9</td></tr>
+<tr onClick="{{go.CN}}"><th scope="row" class="name"><span class="nm">China</span></th><td><button class="go" type="button" aria-label="Show the embassy of China on the map">8e <span aria-hidden="true">↗</span></button></td><td class="n">23.9</td><td class="n">74.6</td><td class="n"><span class="bal neg">−50.7</span></td><td class="n">19.50</td><td class="n">13.9</td><td class="n">1 406.6</td></tr>
+<tr onClick="{{go.GB}}"><th scope="row" class="name"><span class="nm">United Kingdom</span></th><td><button class="go" type="button" aria-label="Show the embassy of United Kingdom on the map">8e <span aria-hidden="true">↗</span></button></td><td class="n">38.8</td><td class="n">25.8</td><td class="n"><span class="bal pos">+13.0</span></td><td class="n">4.01</td><td class="n">57.7</td><td class="n">69.5</td></tr>
+<tr onClick="{{go.AFU}}"><th scope="row" class="name"><span class="nm">African Union</span><span class="sub">Bloc · 55 member states</span></th><td><button class="go" type="button" aria-label="Show the African embassies on the map">48 embassies <span aria-hidden="true">↗</span></button></td><td class="n">28.7</td><td class="n">34.9</td><td class="n"><span class="bal neg">−6.2</span></td><td class="n">3.22</td><td class="n">2.1</td><td class="n">1 546.9</td></tr>
+<tr onClick="{{go.TR}}"><th scope="row" class="name"><span class="nm">Türkiye</span></th><td><button class="go" type="button" aria-label="Show the embassy of Türkiye on the map">16e <span aria-hidden="true">↗</span></button></td><td class="n">12.0</td><td class="n">11.6</td><td class="n"><span class="bal pos">+0.4</span></td><td class="n">1.60</td><td class="n">18.7</td><td class="n">85.9</td></tr>
+<tr onClick="{{go.KR}}"><th scope="row" class="name"><span class="nm">South Korea</span></th><td><button class="go" type="button" aria-label="Show the embassy of South Korea on the map">7e <span aria-hidden="true">↗</span></button></td><td class="n">6.1</td><td class="n">12.6</td><td class="n"><span class="bal neg">−6.5</span></td><td class="n">1.88</td><td class="n">36.4</td><td class="n">51.7</td></tr>
+<tr onClick="{{go.JP}}"><th scope="row" class="name"><span class="nm">Japan</span></th><td><button class="go" type="button" aria-label="Show the embassy of Japan on the map">8e <span aria-hidden="true">↗</span></button></td><td class="n">8.5</td><td class="n">8.5</td><td class="n"><span class="bal flat">0.0</span></td><td class="n">4.44</td><td class="n">36.0</td><td class="n">123.4</td></tr>
+<tr onClick="{{go.IN}}"><th scope="row" class="name"><span class="nm">India</span></th><td><button class="go" type="button" aria-label="Show the embassy of India on the map">16e <span aria-hidden="true">↗</span></button></td><td class="n">6.5</td><td class="n">9.7</td><td class="n"><span class="bal neg">−3.2</span></td><td class="n">3.91</td><td class="n">2.7</td><td class="n">1 463.9</td></tr>
+<tr onClick="{{go.CA}}"><th scope="row" class="name"><span class="nm">Canada</span></th><td><button class="go" type="button" aria-label="Show the embassy of Canada on the map">8e <span aria-hidden="true">↗</span></button></td><td class="n">4.5</td><td class="n">4.7</td><td class="n"><span class="bal neg">−0.2</span></td><td class="n">2.32</td><td class="n">55.7</td><td class="n">41.7</td></tr>
+<tr onClick="{{go.SA}}"><th scope="row" class="name"><span class="nm">Saudi Arabia</span></th><td><button class="go" type="button" aria-label="Show the embassy of Saudi Arabia on the map">8e <span aria-hidden="true">↗</span></button></td><td class="n">4.4</td><td class="n">3.9</td><td class="n"><span class="bal pos">+0.5</span></td><td class="n">1.27</td><td class="n">34.4</td><td class="n">37.0</td></tr>
+<tr onClick="{{go.BR}}"><th scope="row" class="name"><span class="nm">Brazil</span></th><td><button class="go" type="button" aria-label="Show the embassy of Brazil on the map">8e <span aria-hidden="true">↗</span></button></td><td class="n">3.9</td><td class="n">3.9</td><td class="n"><span class="bal flat">0.0</span></td><td class="n">2.28</td><td class="n">10.7</td><td class="n">212.8</td></tr>
+<tr onClick="{{go.MX}}"><th scope="row" class="name"><span class="nm">Mexico</span></th><td><button class="go" type="button" aria-label="Show the embassy of Mexico on the map">16e <span aria-hidden="true">↗</span></button></td><td class="n">4.0</td><td class="n">2.9</td><td class="n"><span class="bal pos">+1.1</span></td><td class="n">1.84</td><td class="n">13.9</td><td class="n">131.9</td></tr>
+<tr onClick="{{go.RU}}"><th scope="row" class="name"><span class="nm">Russia</span><span class="sub">Trade under EU sanctions</span></th><td><button class="go" type="button" aria-label="Show the embassy of Russia on the map">16e <span aria-hidden="true">↗</span></button></td><td class="n">1.9</td><td class="n">4.0</td><td class="n"><span class="bal neg">−2.1</span></td><td class="n">2.56</td><td class="n">17.5</td><td class="n">143.5</td></tr>
+<tr onClick="{{go.AU}}"><th scope="row" class="name"><span class="nm">Australia</span></th><td><button class="go" type="button" aria-label="Show the embassy of Australia on the map">15e <span aria-hidden="true">↗</span></button></td><td class="n">3.7</td><td class="n">1.4</td><td class="n"><span class="bal pos">+2.3</span></td><td class="n">1.80</td><td class="n">65.4</td><td class="n">27.6</td></tr>
+<tr onClick="{{go.ID}}"><th scope="row" class="name"><span class="nm">Indonesia</span></th><td><button class="go" type="button" aria-label="Show the embassy of Indonesia on the map">16e <span aria-hidden="true">↗</span></button></td><td class="n">0.9</td><td class="n">2.6</td><td class="n"><span class="bal neg">−1.7</span></td><td class="n">1.45</td><td class="n">5.1</td><td class="n">285.7</td></tr>
+<tr onClick="{{go.ZA}}"><th scope="row" class="name"><span class="nm">South Africa</span></th><td><button class="go" type="button" aria-label="Show the embassy of South Africa on the map">7e <span aria-hidden="true">↗</span></button></td><td class="n">1.6</td><td class="n">1.6</td><td class="n"><span class="bal flat">0.0</span></td><td class="n">0.45</td><td class="n">6.9</td><td class="n">64.7</td></tr>
+<tr onClick="{{go.AR}}"><th scope="row" class="name"><span class="nm">Argentina</span></th><td><button class="go" type="button" aria-label="Show the embassy of Argentina on the map">16e <span aria-hidden="true">↗</span></button></td><td class="n">0.8</td><td class="n">0.4</td><td class="n"><span class="bal pos">+0.4</span></td><td class="n">0.69</td><td class="n">14.9</td><td class="n">45.9</td></tr>
 </tbody>
 <tfoot><tr><th scope="row" class="name"><span class="nm">France, for reference</span><span class="sub">Trade with the whole world</span></th><td><span class="sub">Host country</span></td><td class="n">610</td><td class="n">707</td><td class="n"><span class="bal neg">−97</span></td><td class="n">3.38</td><td class="n">49.0</td><td class="n">69.0</td></tr></tfoot>
 </table>
 </div>
-<p style="margin: 0; font-size: 12px; line-height: 1.5; color: #4A5568">Sorted by total trade with France. Trade in goods only (no services), as declared by France to UN Comtrade for 2025, converted at the ECB's 2025 average rate (€1 = $1.13). The EU and African Union rows add up France's trade with their member states. GDP, GDP per person and population: World Bank, 2025, current US dollars. Balance: blue is a French surplus, orange a French deficit.</p>
+<p style="margin: 0; font-size: 12px; line-height: 1.5; color: var(--muted)">Sorted by total trade with France. Trade in goods only (no services), as declared by France to UN Comtrade for 2025, converted at the ECB's 2025 average rate (€1 = $1.13). The EU and African Union rows add up France's trade with their member states. GDP, GDP per person and population: World Bank, 2025, current US dollars. Balance: blue is a French surplus, orange a French deficit.</p>
 </section>
 
 </div>
